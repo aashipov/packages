@@ -3,6 +3,7 @@ services:
     image: aashipov/packages:alma8
     volumes:
       - ./:/root/
+      - ../../build-env/archrolling.mirrorlist:/etc/pacman.d/mirrorlist
     command: |
       sh -c '
         set -e

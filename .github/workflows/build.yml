@@ -1,4 +1,4 @@
-name: Build
+name: build
 run-name: "${{ inputs.distro }}-${{ inputs.package }}"
 
 on:
@@ -7,18 +7,20 @@ on:
       distro:
         description: "distro"
         required: true
-        default: "alma8"
+        default: "archrolling"
         type: choice
         options:
           - "alma8"
+          - "archrolling"
 
       package:
         description: "package"
         required: true
-        default: "tint2"
+        default: "xrdpxorgxrdp"
         type: choice
         options:
           - "tint2"
+          - "xrdpxorgxrdp"
 permissions:
   contents: write
 
@@ -46,5 +48,5 @@ jobs:
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: ${{ steps.meta.outputs.tag }}
-          files: ${{ inputs.distro }}/${{ inputs.package }}/dist/*.rpm
+          files: ${{ inputs.distro }}/${{ inputs.package }}/dist/*
           generate_release_notes: false
