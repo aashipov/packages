@@ -7,11 +7,12 @@ on:
       distro:
         description: "distro"
         required: true
-        default: "archrolling"
+        default: "artixrolling"
         type: choice
         options:
           - "alma8"
           - "archrolling"
+          - "artixrolling"
 
       package:
         description: "package"

@@ -1,5 +1,4 @@
 services:
-
   alma8:
     image: aashipov/packages:alma8
     build:
@@ -11,5 +10,13 @@ services:
     build:
       context: build-env
       dockerfile: archrolling.Dockerfile
+      additional_contexts:
+        mirrors: build-env
+
+  artixrolling:
+    image: aashipov/packages:artixrolling
+    build:
+      context: build-env
+      dockerfile: artixrolling.Dockerfile
       additional_contexts:
         mirrors: build-env

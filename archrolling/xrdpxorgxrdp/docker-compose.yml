@@ -11,8 +11,8 @@ services:
       - |
         set -eux
         sudo chown -R builder:builder /home/builder/
-        gpg --keyserver keys.gnupg.net --recv-keys 03993B4065E7193B || true
-
+        gpg --keyserver keys.gnupg.net --recv-keys 03993B4065E7193B
+        cd /home/builder/
         for pkg in xrdp xorgxrdp; do
           if [ ! -e "$${pkg}" ]
           then
@@ -21,7 +21,7 @@ services:
           cd "$${pkg}"
           git pull -r
           makepkg -si --noconfirm
-          cd ..
+          cd /home/builder/
         done
 
         mkdir -p /home/builder/dist/

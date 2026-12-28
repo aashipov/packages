@@ -2,3 +2,5 @@
 **/.rpmmacros
 **/dist/
 **/.gnupg/
+**/xrdp/
+**/xorgxrdp/
