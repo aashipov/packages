@@ -10,6 +10,7 @@ services:
       - -c
       - |
         set -eux
+        sudo chown -R builder:builder /home/builder/
         gpg --keyserver keys.gnupg.net --recv-keys 03993B4065E7193B || true
 
         for pkg in xrdp xorgxrdp; do
