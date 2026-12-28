@@ -1,0 +1,20 @@
+services:
+  alma8tint2builder:
+    image: aashipov/packages:alma8
+    volumes:
+      - ./:/root/
+    command: |
+      sh -c '
+        set -e
+        cd ~
+        rpmdev-setuptree
+        cp tint2.spec ~/rpmbuild/SPECS/
+        spectool -g -R ~/rpmbuild/SPECS/tint2.spec
+        dnf builddep -y ~/rpmbuild/SPECS/tint2.spec
+
+        rpmbuild -ba ~/rpmbuild/SPECS/tint2.spec
+
+        mkdir -p dist
+        find ~/rpmbuild/RPMS ~/rpmbuild/SRPMS -name "*.rpm" -exec cp {} dist/ \;
+        ls -lh dist/
+      '

@@ -1,0 +1,50 @@
+name: Build
+run-name: "${{ inputs.distro }}-${{ inputs.package }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      distro:
+        description: "distro"
+        required: true
+        default: "alma8"
+        type: choice
+        options:
+          - "alma8"
+
+      package:
+        description: "package"
+        required: true
+        default: "tint2"
+        type: choice
+        options:
+          - "tint2"
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Bake
+        run: docker buildx bake -f build-env-bake-compose.yml ${{ inputs.distro }}
+
+      - name: Build
+        working-directory: ${{ inputs.distro }}/${{ inputs.package }}
+        run: docker compose up
+
+      - name: Generate release tag
+        id: meta
+        run: echo "tag=${{ inputs.distro }}-${{ inputs.package }}-$(date -u +%Y-%m-%dT%H-%M)" >> "$GITHUB_OUTPUT"
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.tag }}
+          files: ${{ inputs.distro }}/${{ inputs.package }}/dist/*.rpm
+          generate_release_notes: false

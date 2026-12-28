@@ -1,0 +1,7 @@
+services:
+
+  alma8:
+    image: aashipov/packages:alma8
+    build:
+      context: build-env
+      dockerfile: alma8.Dockerfile
