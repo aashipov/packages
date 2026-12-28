@@ -5,3 +5,11 @@ services:
     build:
       context: build-env
       dockerfile: alma8.Dockerfile
+
+  archrolling:
+    image: aashipov/packages:archrolling
+    build:
+      context: build-env
+      dockerfile: archrolling.Dockerfile
+      additional_contexts:
+        mirrors: build-env
