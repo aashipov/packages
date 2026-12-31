@@ -22,6 +22,7 @@ on:
         options:
           - "tint2"
           - "xrdpxorgxrdp"
+          - "wayrdp"
 permissions:
   contents: write
 

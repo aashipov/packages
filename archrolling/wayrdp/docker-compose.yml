@@ -1,0 +1,26 @@
+services:
+  archrollingwayrdp:
+    image: aashipov/packages:archrolling
+    user: builder
+    working_dir: /home/builder
+    volumes:
+      - ./:/home/builder
+    command:
+      - sh
+      - -c
+      - |
+        set -eux
+        sudo chown -R builder:builder /home/builder/
+        rm -rf /home/builder/dist/
+        mkdir -p /home/builder/dist/
+        cd /home/builder/
+        if [ ! -e /home/builder/wayrdp ]
+        then
+          git clone https://github.com/danilofalcao/wayrdp.git
+        fi
+        cd /home/builder/wayrdp/
+        git pull -r
+        make clean all
+        cd /home/builder/
+        nfpm pkg --packager archlinux --target /home/builder/dist/wayrdp.x86_64.pkg.tar.zst
+        ls -lh /home/builder/dist/

@@ -1,0 +1,27 @@
+name: "wayrdp"
+arch: "amd64"
+platform: "linux"
+version: "${VERSION}"
+priority: "optional"
+maintainer: "Anatoly Shipov <anatoly.a.shipov@gmail.com>"
+license: "MIT"
+
+contents:
+  - src: ./wayrdp/build/wayrdp
+    dst: /usr/local/bin/wayrdp
+    file_info:
+      mode: 0755
+  - src: ./wayrdp/build/wayrdp-probe
+    dst: /usr/local/bin/wayrdp-probe
+    file_info:
+      mode: 0755
+
+overrides:
+  archlinux:
+    depends:
+      - freerdp
+      - glibc
+      - libpipewire
+      - libxkbcommon
+      - openssl
+      - wayland

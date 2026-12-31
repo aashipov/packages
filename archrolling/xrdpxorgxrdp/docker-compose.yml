@@ -4,7 +4,7 @@ services:
     user: builder
     working_dir: /home/builder
     volumes:
-      - .:/home/builder
+      - ./:/home/builder
     command:
       - sh
       - -c
